@@ -19,7 +19,9 @@ The site source is public when the repository is public. Do not commit exported 
 - Friends' deposits increase the selected bank balance and the amount you owe that friend.
 - Returns reduce both the selected bank balance and the amount owed. Over-returns and over-repayments are blocked.
 - Loans are assets owed to you, not spending. Repayments are not income.
+- Credit-card purchases count as spending and add to the card balance. Payments reduce the selected bank balance and the card balance without counting as spending again.
 - Goal contributions earmark available cash without changing actual bank balances.
 - Overview available cash subtracts friend funds and earmarked goals from recorded bank cash. Loans owed to you are shown separately.
+- The overview's daily math separates changes to available cash, friends' funds, and card debt.
 
-This is an initial ledger, not a bank-connected accounting system. Keep a backup and verify important balances against your bank statements. To correct an entry, delete it from Activity and record it again.
+Backups exported before credit-card tracking was added can still be restored; they will start with an empty card list. Restore replaces the current device's ledger rather than merging records. Keep a backup and verify important balances against your bank statements. To correct an entry, delete it from Activity and record it again.
