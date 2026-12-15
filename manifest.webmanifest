@@ -1,0 +1,1 @@
+{"name":"FinBuddy — Your Personal Ledger","short_name":"FinBuddy","description":"A private personal finance ledger stored on your device.","start_url":"./","scope":"./","display":"standalone","background_color":"#eef0fa","theme_color":"#4f46e5","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
