@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#eef0fa" />
+    <meta name="description" content="A private, phone-first personal finance ledger." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>FinBuddy — your money, clearly</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" aria-label="FinBuddy home"><span class="brand-mark">F</span><span>FinBuddy<span class="brand-dot">.</span></span></a>
+        <div class="side-label">YOUR MONEY</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="home"><span>◫</span>Overview</button>
+          <button class="nav-item" data-view="activity"><span>↕</span>Activity</button>
+          <button class="nav-item" data-view="people"><span>♧</span>People</button>
+          <button class="nav-item" data-view="goals"><span>◎</span>Savings goals</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note"><span class="privacy-icon">●</span><div><b>Your data stays here</b><small>Saved on this device</small></div></div>
+          <button class="nav-item" data-view="settings"><span>⚙</span>Settings & backup</button>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar"><div><div class="eyebrow" id="today-label">YOUR PERSONAL LEDGER</div><div class="mobile-brand"><span class="brand-mark">F</span> FinBuddy<span class="brand-dot">.</span></div></div><button class="button button-primary top-add" data-open-entry>＋ <span>Add entry</span></button></header>
+        <section id="view-root" aria-live="polite"></section>
+      </main>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="mobile-nav-item active" data-view="home"><span>◫</span>Home</button>
+        <button class="mobile-nav-item" data-view="activity"><span>↕</span>Activity</button>
+        <button class="mobile-nav-item" data-view="people"><span>♧</span>People</button>
+        <button class="mobile-nav-item" data-view="goals"><span>◎</span>Goals</button>
+        <button class="mobile-nav-item" data-view="settings"><span>⚙</span>More</button>
+      </nav>
+    </div>
+    <dialog id="entry-dialog" class="dialog"><form id="entry-form" method="dialog"><div class="dialog-head"><div><div class="eyebrow">LEDGER ENTRY</div><h2 id="entry-title">Add entry</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><div class="form-grid">
+      <label class="field field-wide">Entry type<select id="entry-type" name="type"><option value="income">Income</option><option value="expense">Spending</option><option value="transfer">Transfer between accounts</option><option value="friend_in">Friend’s deposit</option><option value="friend_return">Return friend’s money</option><option value="loan_out">Money lent</option><option value="loan_repay">Loan repayment received</option><option value="goal_add">Savings contribution</option></select></label>
+      <label class="field" data-field="amount">Amount<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required /></label>
+      <label class="field" data-field="date">Date<input name="date" type="date" required /></label>
+      <label class="field" data-field="account">Bank account<select name="account"><option value="sbi">SBI</option><option value="hdfc">HDFC</option></select></label>
+      <label class="field" data-field="to_account">Move to<select name="to_account"><option value="hdfc">HDFC</option><option value="sbi">SBI</option></select></label>
+      <label class="field" data-field="category">Category<select name="category"></select></label>
+      <label class="field" data-field="person">Person<select name="person_id"></select></label>
+      <label class="field" data-field="new_person">Person’s name<input name="new_person" type="text" placeholder="e.g. Asha" /></label>
+      <label class="field" data-field="goal">Savings goal<select name="goal_id"></select></label>
+      <label class="field field-wide" data-field="note">Note (optional)<input name="note" type="text" maxlength="100" placeholder="Add a short note" /></label>
+    </div><p class="form-hint" id="entry-hint">Income is added to your selected bank account.</p><div class="dialog-actions"><button type="button" class="button button-quiet" data-close-dialog>Cancel</button><button class="button button-primary" value="save">Save entry</button></div></form></dialog>
+    <dialog id="person-dialog" class="dialog"><form id="person-form" method="dialog"><div class="dialog-head"><div><div class="eyebrow">PEOPLE</div><h2>Add someone</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><label class="field">Name<input name="name" required maxlength="50" placeholder="Full name" /></label><label class="field" style="margin-top:12px">Track<select name="kind"><option value="friend">Money I’m holding for them</option><option value="borrower">Money I lent them</option><option value="both">Both</option></select></label><div class="dialog-actions"><button type="button" class="button button-quiet" data-close-dialog>Cancel</button><button class="button button-primary" value="save">Add person</button></div></form></dialog>
+    <dialog id="goal-dialog" class="dialog"><form id="goal-form" method="dialog"><div class="dialog-head"><div><div class="eyebrow">SAVINGS PLAN</div><h2>Create a goal</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><label class="field">Goal name<input name="name" required maxlength="50" placeholder="Emergency fund" /></label><label class="field" style="margin-top:12px">Target amount (₹)<input name="target" type="number" min="1" step="1" required inputmode="numeric" placeholder="50000" /></label><div class="dialog-actions"><button type="button" class="button button-quiet" data-close-dialog>Cancel</button><button class="button button-primary" value="save">Create goal</button></div></form></dialog>
+    <input type="file" id="restore-file" accept="application/json,.json" hidden />
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
