@@ -54,7 +54,7 @@ function renderHome(){
   const monthlyDate=new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'});
   root.innerHTML=`${pageHeader(greeting(),'A clear view of your money, all in one place.',`<span class="date-chip">${monthlyDate}</span>`)}
     <div class="balance-grid">
-      <div class="balance-card primary-balance"><div class="card-label">Your available money <span class="badge-icon">₹</span></div><div class="balance-number"><span class="rupee">₹</span>${Number(t.available).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="card-caption">Cash after friends’ funds and goal contributions</div><div class="account-row"><div class="mini-account"><span>SBI</span><b>${money(accountBalance('sbi'))}</b></div><div class="mini-account"><span>HDFC</span><b>${money(accountBalance('hdfc'))}</b></div></div></div>
+      <div class="balance-card primary-balance"><div class="card-label">Your available money <span class="badge-icon">₹</span></div><div class="balance-number"><span class="rupee">₹</span>${Number(t.available).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="card-caption">Cash after friends’ funds and goal contributions</div><div class="account-row"><div class="mini-account"><span>SBI</span><b>${money(accountBalance('sbi'))}</b></div><div class="mini-account"><span>HDFC</span><b>${money(accountBalance('hdfc'))}</b></div></div><div class="bank-total-line"><span>Total across both banks</span><b>${money(accountBalance('sbi')+accountBalance('hdfc'))}</b></div></div>
       <div class="balance-card"><div class="card-label">Held for friends <span class="badge-icon">♧</span></div><div class="balance-number">${money(t.held)}</div><div class="card-caption">Not counted as your money</div></div>
       <div class="balance-card"><div class="card-label">Owed to you <span class="badge-icon">↗</span></div><div class="balance-number">${money(t.loans)}</div><div class="card-caption">Outstanding loans to people</div></div>
     </div>
@@ -68,19 +68,7 @@ function renderHome(){
       <div class="panel"><div class="panel-heading"><div><h2>Credit cards</h2><p>Outstanding balance</p></div><button class="text-button" data-view="cards">View →</button></div>${state.credit_cards.length?state.credit_cards.slice(0,2).map(c=>`<div class="card-mini"><b>${esc(c.name)}</b><strong>${money(cardBalance(c.id))}</strong></div>`).join(''):emptyState('No cards added','Track card purchases and payments.')}</div>
       <div class="panel"><div class="panel-heading"><div><h2>Savings goals</h2><p>Small steps add up</p></div><button class="text-button" data-view="goals">View →</button></div>${state.goals.length?state.goals.slice(0,2).map(goalMini).join(''):emptyState('No goals yet','Create a target to start tracking.')}</div>
     </aside></div>
-    ${renderDailyMath()}`;
-}
-function renderDailyMath(){
-  const today=todayISO();
-  const entries=state.entries.filter(e=>e.date===today);
-  const sum=(types)=>entries.filter(e=>types.includes(e.type)).reduce((s,e)=>s+e.amount,0);
-  const income=sum(['income']),spend=sum(['expense']),loanOut=sum(['loan_out']),loanIn=sum(['loan_repay']),cardPay=sum(['card_payment']),goal=sum(['goal_add']);
-  const availableChange=income-spend-loanOut+loanIn-cardPay-goal;
-  const friendReceived=sum(['friend_in']),friendReturned=sum(['friend_return']);
-  const cardPurchases=sum(['card_charge']);
-  return `<section class="panel daily-math"><div class="panel-heading"><div><h2>Today’s money math</h2><p>${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</p></div><span class="date-chip">${entries.length} ${entries.length===1?'entry':'entries'}</span></div>
-    ${entries.length?`<div class="math-highlight"><span>Available cash change</span><b class="${availableChange>=0?'positive':'negative'}">${signedMoney(availableChange)}</b></div><div class="math-lines"><div><span>Income − spending − money lent + repayments − card payments − goal contributions</span><b>${money(income)} − ${money(spend)} − ${money(loanOut)} + ${money(loanIn)} − ${money(cardPay)} − ${money(goal)}</b></div>${friendReceived||friendReturned?`<div><span>Friend funds received / returned <small>Changes bank cash and the amount you owe by the same amount.</small></span><b>${money(friendReceived)} / ${money(friendReturned)}</b></div>`:''}${cardPurchases||cardPay?`<div><span>Credit-card balance change <small>Purchases add to the balance; payments reduce it.</small></span><b>${signedMoney(cardPurchases-cardPay)}</b></div>`:''}<div><span>Transfers between SBI and HDFC <small>Move cash between accounts; total cash stays the same.</small></span><b>${money(sum(['transfer']))}</b></div></div><div class="daily-entries">${entries.sort((a,b)=>a.date.localeCompare(b.date)).map(transactionRow).join('')}</div>`:emptyState('No entries recorded today','Add an entry and this summary will explain how it changed your balances.')}
-    <p class="math-footnote">Friend deposits and returns are excluded from your available-money change. Card purchases count as spending and increase card debt; paying the card reduces cash and card debt.</p></section>`;
+    `;
 }
 function greeting(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 function goalMini(g){const current=goalBalance(g.id),pct=Math.min(100,current/g.target*100);return `<div class="goal-card" style="margin-bottom:9px"><div class="goal-top"><b>${esc(g.name)}</b><span>${Math.round(pct)}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="goal-numbers"><b>${money(current)}</b> of ${money(g.target)}</div></div>`}
