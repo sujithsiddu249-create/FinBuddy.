@@ -22,5 +22,6 @@ The site source is public when the repository is public. Do not commit exported 
 - Credit-card purchases count as spending and add to the card balance. Payments reduce the selected bank balance and the card balance without counting as spending again.
 - Goal contributions earmark available cash without changing actual bank balances.
 - Overview available cash subtracts friend funds and earmarked goals from recorded bank cash. Loans owed to you are shown separately.
+- Money Plan uses an editable 100% monthly income split and manually recorded entries. Emergency fund tracking uses an optional essential-cost baseline and an existing savings-goal entry type.
 
-Backups exported before credit-card tracking was added can still be restored; they will start with an empty card list. Restore replaces the current device's ledger rather than merging records. Keep a backup and verify important balances against your bank statements. To correct an entry, delete it from Activity and record it again.
+Backups exported before credit-card tracking was added can still be restored; they will start with an empty card list. Earlier backup versions migrate into the current format when restored. Restore replaces the current device's ledger rather than merging records. Keep a backup and verify important balances against your bank statements. To correct an entry, delete it from Activity and record it again.
